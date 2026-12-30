@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#020617] text-slate-50 antialiased;
+    background: radial-gradient(circle at top right, #1e1b4b, #020617);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .card-glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+  
+  .btn-primary {
+    @apply bg-cyan-500 hover:bg-cyan-400 text-cyan-950 font-bold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg shadow-cyan-500/20 active:scale-95;
+  }
+
+  .input-field {
+    @apply bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-all;
+  }
+}
+
+@media print {
+  /* Hide everything by default */
+  nav, 
+  footer, 
+  button, 
+  .no-print,
+  [role="navigation"],
+  header:not(.print-header),
+  .flex.flex-col.md\:flex-row.md\:items-center.justify-between.gap-4, /* Header of preview */
+  .absolute.-top-20, .absolute.-bottom-20, /* Background glows */
+  .bg-cyan-500\/10, /* Question number background */
+  .absolute.top-0.left-0.w-1.h-full.bg-cyan-500.opacity-50, /* Left accent bar */
+  .bg-emerald-500\/5, .bg-amber-500\/5, .bg-cyan-500\/5 /* Answer/Explanation boxes */
+  {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .card-glass {
+    background: white !important;
+    border: none !important;
+    color: black !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin-bottom: 25px !important;
+    page-break-inside: avoid !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .preview-card {
+    border-bottom: 1px solid #eee !important;
+    padding-bottom: 20px !important;
+    position: relative !important;
+    transform: none !important;
+  }
+
+  /* Force question numbers to be black */
+  .preview-card .w-10.h-10 {
+    background: transparent !important;
+    border: 1px solid black !important;
+    color: black !important;
+    font-weight: bold !important;
+  }
+
+  .text-slate-100, 
+  .text-slate-400, 
+  .text-slate-500, 
+  .text-cyan-400,
+  .text-white,
+  h1, h2, h3, h4, p, span, div {
+    color: black !important;
+  }
+
+  /* Ensure images are visible and sized correctly */
+  img {
+    max-width: 100% !important;
+    max-height: 400px !important;
+    height: auto !important;
+    display: block !important;
+    margin: 15px 0 !important;
+    border: 1px solid #000 !important;
+    object-fit: contain !important;
+  }
+
+  /* Table formatting for matching/crossword */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    color: black !important;
+  }
+
+  th, td {
+    border: 1px solid black !important;
+    color: black !important;
+    padding: 8px !important;
+  }
+
+  .bg-white\/5 {
+    background: #f9f9f9 !important;
+  }
+
+  /* Hide answers and explanations in print if needed, 
+     but usually teachers want the questions only. 
+     However, the user asked for "Soal dan Gambar". 
+     I'll hide the answer/explanation sections if they are visible. */
+  .bg-emerald-500\/5, .bg-amber-500\/5 {
+    display: none !important;
+  }
+
+  .print\:block {
+    display: block !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Markdown Table Styling */
+.markdown-body table {
+  @apply w-full border-collapse my-4 text-sm;
+}
+
+.markdown-body th, .markdown-body td {
+  @apply border border-white/20 p-3 text-left;
+}
+
+.markdown-body th {
+  @apply bg-white/10 font-bold;
+}
+
+.markdown-body tr:nth-child(even) {
+  @apply bg-white/5;
+}
+
+@media print {
+  .markdown-body th, .markdown-body td {
+    border-color: black !important;
+    color: black !important;
+  }
+  .markdown-body th {
+    background-color: #f3f4f6 !important; /* gray-100 */
+  }
+}
